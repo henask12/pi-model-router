@@ -1,29 +1,29 @@
-# Progress status (2026-12-08)
+# Progress status
+
+**Repo:** https://github.com/henask12/pi-model-router (owner: **henask12** only)
 
 ## Done
 
 - [x] Docker Desktop + throwaway container `routingai-pi` (Pi **0.85.1**)
-- [x] Free keys in container env (Groq / OpenRouter / Gemini) — **rotate later**
+- [x] Free keys in container env (Groq / OpenRouter / Gemini) — **rotate keys pasted in chat**
 - [x] Plugin installed (`pi install /workspace`)
 - [x] Free-tier policy **v1.1.0** (4 models, 3 providers)
-- [x] Decisions + receipts working (`traces/`, `runs/`)
-- [x] Sensitive floor from ticket path text (`payments/` → T2 even if engine says typo/T0)
+- [x] Decisions + receipts (`traces/`, `runs/`)
+- [x] Sensitive floor from ticket path text (`payments/` → T2)
 - [x] Interim world + 3 scenarios + PREDICTIONS + IMPORT_CHECKLIST
-- [x] Harbor CLI **0.28.0** installed (`pip install --user harbor`)
+- [x] Harbor CLI **0.28.0** installed; `pi` agent listed; `--print-config` OK
+- [x] Decision proof: hard/sensitive → T2 (`scripts/prove-setmodel.mjs`)
+- [x] Pushed to GitHub as **Henok** (not Cursor)
 
-## Your urgent next action (Wednesday)
+## Your urgent action (Wednesday 20:00 UTC)
 
 1. Course portal → Sim Hours **Author → Import & check**  
 2. Fill `interim/ADMISSION.md`  
-3. Submit interim repo link + commit  
+3. Submit repo link: https://github.com/henask12/pi-model-router + commit  
 
-See `interim/IMPORT_CHECKLIST.md`.
+## In progress / next
 
-## Next engineering (after interim)
-
-- Harbor one-task smoke:  
-  `harbor run -d swe-rebench/swe-rebench-leaderboard -a pi -m groq/openai/gpt-oss-20b -l 1`  
-  (needs Docker memory ≥4GB; may download large images)
-- Prove `setModel` changes the *provider call* mid-session (DESIGN claim)
-- Wire plugin into Harbor’s Pi image for Best runs
-- Friday: freeze `HELDOUT.md`; run A/B/Best
+- [ ] Harbor **1-task** SWE-rebench smoke (needs host env keys + Docker RAM; see `scripts/harbor-with-plugin.md`)
+- [ ] Wire plugin into Harbor trial image for **Best**
+- [ ] Prove HTTP-level `setModel` mid-session (trajectory), not only decision records
+- [ ] Friday: freeze `HELDOUT.md`; run A/B/Best
