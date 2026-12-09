@@ -1,0 +1,16 @@
+# Throwaway Pi sandbox — do not mount host ~/.pi/agent
+# Docs: https://docs.pi.dev/latest/containerization
+FROM node:24-bookworm-slim
+
+ARG PI_VERSION=0.85.1
+
+RUN apt-get update \
+  && apt-get install -y --no-install-recommends bash ca-certificates git ripgrep \
+  && rm -rf /var/lib/apt/lists/*
+
+RUN npm install -g --ignore-scripts "@earendil-works/pi-coding-agent@${PI_VERSION}"
+
+WORKDIR /workspace
+
+# Keep the container alive so we can exec into it; run `pi` manually inside.
+CMD ["bash", "-lc", "echo 'Pi sandbox ready. Run: pi --version'; pi; sleep infinity"]

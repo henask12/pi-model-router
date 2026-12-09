@@ -1,0 +1,68 @@
+{
+  "version": "1.1.0",
+  "engine": "rules",
+  "allowedModels": [
+    "google/gemini-3.5-flash-lite",
+    "groq/openai/gpt-oss-20b",
+    "openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+    "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free"
+  ],
+  "tiers": {
+    "T0": "google/gemini-3.5-flash-lite",
+    "T1": "groq/openai/gpt-oss-20b",
+    "T1_alt": "openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+    "T2": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free"
+  },
+  "defaultEffort": {
+    "google/gemini-3.5-flash-lite": "low",
+    "groq/openai/gpt-oss-20b": "medium",
+    "openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": "medium",
+    "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free": "high"
+  },
+  "baselines": {
+    "A": {
+      "model": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+      "effort": "high"
+    },
+    "B": {
+      "model": "google/gemini-3.5-flash-lite",
+      "effort": "low"
+    }
+  },
+  "costCeilingUsdPerTask": 5.0,
+  "latencyTargetMsPerCall": 45000,
+  "sensitivePathFloors": [
+    {
+      "pattern": "payments/",
+      "minTier": "T2"
+    },
+    {
+      "pattern": "auth/",
+      "minTier": "T1"
+    },
+    {
+      "pattern": "security/",
+      "minTier": "T2"
+    }
+  ],
+  "stepUp": {
+    "failedCommandStreak": 2,
+    "failedTestStreak": 1,
+    "sameRegionEditCount": 3,
+    "turnsWithoutProgress": 4,
+    "onStepUp": "raise_one_tier_or_effort"
+  },
+  "stepDown": {
+    "cleanTurnsRequired": 3,
+    "onStepDown": "prefer_effort_drop_then_tier"
+  },
+  "noSwitch": {
+    "minEstimatedSavingsUsd": 0.02,
+    "blockIfWarmCacheAndSwitchCostMultiplier": 3.0,
+    "preferEffortChangeWhenCacheWarm": true
+  },
+  "subtask": {
+    "defaultTier": "T1",
+    "includeParentSignals": true
+  }
+}

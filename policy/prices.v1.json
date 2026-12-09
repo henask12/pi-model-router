@@ -1,0 +1,38 @@
+{
+  "asOf": "2026-12-08",
+  "notes": "Free-tier pool. billedUsd is $0 on these keys. input/output/cache rates below are list-price proxies so stay/switch estimates and the ≥3× pool rule still work; RESULTS.md must also report prices actually paid ($0).",
+  "models": {
+    "google/gemini-3.5-flash-lite": {
+      "provider": "google",
+      "inputPerMTok": 0.1,
+      "outputPerMTok": 0.4,
+      "cacheReadPerMTok": 0.025,
+      "cacheWritePerMTok": 0.125,
+      "cacheTtlSeconds": 300
+    },
+    "groq/openai/gpt-oss-20b": {
+      "provider": "groq",
+      "inputPerMTok": 0.5,
+      "outputPerMTok": 1.5,
+      "cacheReadPerMTok": 0.25,
+      "cacheWritePerMTok": 0.5,
+      "cacheTtlSeconds": 300
+    },
+    "openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": {
+      "provider": "openrouter",
+      "inputPerMTok": 0.4,
+      "outputPerMTok": 1.2,
+      "cacheReadPerMTok": 0.1,
+      "cacheWritePerMTok": 0.5,
+      "cacheTtlSeconds": 300
+    },
+    "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free": {
+      "provider": "openrouter",
+      "inputPerMTok": 1.5,
+      "outputPerMTok": 6.0,
+      "cacheReadPerMTok": 0.375,
+      "cacheWritePerMTok": 1.875,
+      "cacheTtlSeconds": 300
+    }
+  }
+}

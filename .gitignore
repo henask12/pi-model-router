@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.DS_Store
+*.log
+.env
+.env.*
+runs/*
+!runs/.gitkeep
+traces/*
+!traces/.gitkeep
+*.receipt.txt
+.pi/
+agent-tools/
+jobs/
+.cursor/
