@@ -10,6 +10,8 @@
 | Best beats A on $/pass without large pass-rate loss on held-out | **unverified** | `RESULTS.md` after Friday ids |
 | Free-tier pool (Google/Groq/OpenRouter) answers smoke prompts | high | Container smokes 2026-12-08; policy v1.1.0 |
 | Hard/sensitive ticket text routes to T2 in decisions.jsonl | high | traces: `Hard/sensitive keywords` → nemotron-ultra |
-| Ticket path tokens (e.g. `payments/`) feed sensitive floors early | medium | `index.ts` path hint scrape; re-verify after reload |
+| Ticket path tokens (e.g. `payments/`) feed sensitive floors early | high | `index.ts` path hint scrape; `prove-setmodel.mjs` / live traces show T2 |
+| Decision targets T2 on hard/sensitive prompts | high | `scripts/prove-setmodel.mjs` PASS |
+| HTTP provider equals decided model after `setModel` | **unverified** | Needs one interactive trajectory; `-p` sessions are separate processes |
 
 Do not raise confidence without files.
