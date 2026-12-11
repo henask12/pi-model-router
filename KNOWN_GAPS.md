@@ -1,13 +1,12 @@
 # Known gaps
 
-- Free-tier pool (v1.1.0) is pinned to models that answered `OK` on our keys; OpenRouter `:free` availability churns — re-probe if a slug 404s.
-- `prices.v1.json` uses list-price **proxies** because billed free-tier cost is $0; RESULTS must say both proxy economics and $0 paid.
-- Jev path uses a simplified Gateway chat call; if TypeSafe Choice API differs on your account, `/route engine jev` falls back to rules.
-- Sub-task level currently exposes SPEC generation + cold-cache routing; full child `pi` spawn can reuse Pi’s upstream subagent example (not vendored yet).
-- Harbor install path for the plugin inside the adapter image is not automated — document the image/extension mount you use.
-- `setModel` timing claim unverified on your pin.
-- Price table is a starting snapshot — replace with rates you actually pay.
-- Latency target is monitored, not enforced as a hard abort.
-- Held-out RESULTS not yet run.
-- Harbor **0.28.0** is installed and recognizes `-a pi`; a full SWE-rebench trial (Docker image pull, ≥4GB RAM) has not been completed yet.
-- Sim Hours **Admission** still pending human Import & check on the course portal.
+- **Official HELDOUT.md list not in repo** — RESULTS integrity for A/B/Best is blocked until the program list is pasted unchanged and Harbor runs complete.
+- Free-tier pool (v1.1.0) churns; OpenRouter `:free` slugs can 404 — re-probe if needed.
+- `prices.v1.json` uses list-price **proxies**; billed free-tier cost is often $0. RESULTS must say both.
+- Jev path uses a simplified Gateway chat call; without `AI_GATEWAY_API_KEY`, `/route engine jev` falls back to rules.
+- Sub-task level exposes SPEC + cold-cache routing; full child `pi` spawn not vendored.
+- Harbor’s built-in `pi` agent has no first-class “install package” kwarg; Best must `pi install git:github.com/henask12/pi-model-router` (or custom image). Prove via “Routed Harness on” in logs.
+- `setModel` HTTP mid-session claim unverified on an interactive trajectory.
+- Latency target is monitored, not a hard abort.
+- Interim Sim Hours: **76%**; interview mixed compaction with warm-switch (see `interim/INTERVIEW_CARD.md`).
+- Provider API keys must be set in the `routingai-pi` container / Harbor `--ae` for live runs (not committed).

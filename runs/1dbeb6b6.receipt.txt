@@ -1,0 +1,8 @@
+Routed Harness receipt
+Decisions: 1
+Model mix: groq/openai/gpt-oss-20b×1
+Switches: 0
+Est. cost: $0.0006
+Est. cost if pinned to A: $0.0019 (estimate)
+Cache hit rate: 0.0%
+Pinned-A cost is an estimate from recorded prefix/usage, not a second live run.

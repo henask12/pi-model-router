@@ -4,12 +4,29 @@ dist/
 *.log
 .env
 .env.*
-runs/*
-!runs/.gitkeep
-traces/*
-!traces/.gitkeep
 *.receipt.txt
 .pi/
 agent-tools/
-jobs/
 .cursor/
+
+# Harbor job trees are large; promote graded artifacts into runs/ instead
+jobs/
+
+# Keep directory markers; commit real held-out artifacts when present
+runs/*
+!runs/.gitkeep
+!runs/**/*.json
+!runs/**/*.txt
+!runs/**/*.md
+traces/*
+!traces/.gitkeep
+!traces/**/*.jsonl
+!traces/**/*.json
+
+# Local / course clutter
+interim/skills/
+interim/uploads/
+interim/*.zip
+interim/harborhome_tab0.csv
+harborhome/
+simhours-*.zip

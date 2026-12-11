@@ -15,15 +15,19 @@
 - [x] Decision proof: hard/sensitive → T2 (`scripts/prove-setmodel.mjs`)
 - [x] Pushed to GitHub as **Henok** (not Cursor)
 
-## Your urgent action (Wednesday 20:00 UTC)
+## Interim result
 
-1. Course portal → Sim Hours **Author → Import & check**  
-2. Fill `interim/ADMISSION.md`  
-3. Submit repo link: https://github.com/henask12/pi-model-router + commit  
+- Mark **76%**. Interview **1/5** (mixed Cache cliff with Warm switch).  
+- Cheat sheet: `interim/INTERVIEW_CARD.md`. Scenario polish **v1.0.5** in `interim/copperline-routing-package-v105.zip` (2nd attempt only if portal still allows).
+
+## Saturday FINAL (70%) — due Sat 20:00 UTC
+
+Docs + plugin pushed; **RESULTS table blocked** until official HELDOUT ids + API keys + Harbor A/B/Best.  
+Repo: https://github.com/henask12/pi-model-router
 
 ## In progress / next
 
-- [ ] Harbor **1-task** SWE-rebench smoke (needs host env keys + Docker RAM; see `scripts/harbor-with-plugin.md`)
+- [x] Harbor **1-task** SWE-rebench smoke (`jobs/2026-12-09__08-19-28`, reward **0.0**, no exceptions; Pi+Groq path works)
 - [ ] Wire plugin into Harbor trial image for **Best**
 - [ ] Prove HTTP-level `setModel` mid-session (trajectory), not only decision records
-- [ ] Friday: freeze `HELDOUT.md`; run A/B/Best
+- [ ] Freeze `HELDOUT.md`; run A/B/Best; fill FAILURES from predictions

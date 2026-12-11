@@ -88,11 +88,15 @@ See `scripts/harbor-run.sh` and `scripts/harbor-run.ps1`.
 
 ## Credits / ownership
 
+See **`CONTRIBUTIONS.md`** for what is original vs forked.
+
 | Source | Use |
 |--------|-----|
 | [pi-jev-router](https://github.com/mejiasd3v/pi-jev-router) (MIT) | Inspiration for hosted chooser; **we do not pin once-per-session** |
 | [Pi subagent example](https://github.com/earendil-works/pi/tree/main/packages/coding-agent/examples/extensions/subagent) | Fresh-context sub-tasks |
 | **This repo** | Policy separation, rules engine, switch pricing, per-call routing, traces, UX, eval docs |
+
+**Submit:** https://github.com/henask12/pi-model-router — use the commit hash after `git push`.
 
 ## Tests
 

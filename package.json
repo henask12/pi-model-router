@@ -1,19 +1,31 @@
 {
-  "name": "payment-ledger-monorepo",
-  "version": "1.0.0",
+  "name": "pi-routed-harness",
+  "version": "1.1.0",
   "private": true,
+  "description": "Cache-aware model router plugin for Pi (Routed Harness) plus Copperline sample services",
+  "keywords": ["pi-package"],
+  "pi": {
+    "extensions": ["./index.ts"]
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*",
+    "@earendil-works/pi-ai": "*",
+    "@earendil-works/pi-agent-core": "*"
+  },
   "workspaces": [
     "auth",
     "payments",
     "gateway",
     "packages/shared-types"
   ],
+  "type": "module",
   "scripts": {
     "build": "npm run build --workspaces",
     "dev:auth": "npm run dev --workspace=@company/auth",
     "dev:payments": "npm run dev --workspace=@company/payments",
     "dev:gateway": "npm run dev --workspace=@company/gateway",
-    "test": "npm run test --workspaces",
+    "test": "node --test src/cost/estimate.test.ts src/policy/apply.test.ts src/engines/rules.test.ts",
+    "test:workspaces": "npm run test --workspaces",
     "lint": "npm run lint --workspaces",
     "docker:build": "docker-compose build",
     "docker:up": "docker-compose up -d",
