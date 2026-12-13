@@ -1,0 +1,91 @@
+# Copperline Payments — Pi agent platform with Routed Harness model routing.
+# World v2 (software domain). Healthy system only; faults live in scenarios.
+id: software/copperline-routing
+version: 1.0.1
+domain: software
+title: Copperline Routed Harness
+description: |
+  Copperline Payments (Toronto) runs engineer work in Pi sandboxes. The Routed Harness
+  plugin chooses a model tier per task under a written policy: floors on sensitive paths,
+  step-up after failing tests, and stay-vs-switch estimates against prompt-cache prices.
+  Draft and repair tasks enter through the task runner, the model router picks a provider
+  model, the usage meter watches proxy spend and free-tier quotas, and every decision is
+  written to the request log that tooling on-call reads. Feature flags hold the routing
+  kill-switch. Harbor trial lines land in the Harbor log. FinOps reads the cost dashboard
+  (tiles over the spend table) and must not treat a bad join as a routing storm; engineers
+  use `/route` in Pi when something looks wrong.
+components:
+  - id: tasks
+    use: software/task-runner@1.0.0
+    title: Pi / Harbor task runner
+  - id: router
+    use: software/model-router@1.0.0
+    title: Routed Harness (model router)
+  - id: provider
+    use: software/llm-provider@1.0.0
+    title: LLM providers (Groq / OpenRouter / Gemini)
+  - id: meter
+    use: software/usage-meter@1.0.0
+    title: Cost and usage meter
+  - id: flags
+    use: software/feature-flag-service@1.0.0
+    title: Feature flags (routing kill-switch)
+  - id: request-log
+    use: builtin/message_log@1
+    title: Routing decision log
+    props:
+      partitions: 1
+      rate_per_min: 80
+      retention_hours: 168
+      team: tooling
+      card:
+        purpose: Append-only decisions from the plugin (engine advice, policy rules, stay/switch estimates).
+        owner: Tooling
+  # Dashboard may only source a table unit; table sources a sink object_store over a log.
+  - id: spend-store
+    use: builtin/object_store@1
+    title: Spend events store
+    props:
+      role: sink
+      source: request-log
+      team: finops
+      card:
+        purpose: Sink of routing/usage events for FinOps tables.
+        owner: FinOps + Tooling
+  - id: spend-table
+    use: builtin/table@1
+    title: Spend metrics table
+    props:
+      source: spend-store
+      team: finops
+      card:
+        purpose: Aggregated switch counts and cache hit rates for the cost dashboard.
+        owner: FinOps
+  - id: cost-dashboard
+    use: builtin/dashboard@1
+    title: FinOps cost dashboard
+    props:
+      source: spend-table
+      metric: rate
+      ratio_bp: 10000
+      team: finops
+      card:
+        purpose: Proxy $/task, switch count, cache hit rate and free-tier burn for Pi sessions.
+        owner: FinOps + Tooling
+  - id: harbor-log
+    use: builtin/message_log@1
+    title: Harbor / Pi trial log
+    props:
+      partitions: 1
+      rate_per_min: 20
+      retention_hours: 168
+      team: tooling
+      card:
+        purpose: Harbor trial and Pi lifecycle lines (plugin load, compaction, model ids).
+        owner: Tooling
+connectors:
+  - {id: tasks-to-router, from: tasks.tasks_out, to: router.tasks_in, kind: query}
+  - {id: router-to-provider, from: router.requests_out, to: provider.requests_in, kind: query}
+  - {id: provider-to-router, from: provider.responses_out, to: router.responses_in, kind: query}
+  - {id: router-to-tasks, from: router.results_out, to: tasks.results_in, kind: query}
+  - {id: provider-usage, from: provider.usage_out, to: meter.usage_in, kind: stream}

@@ -1,0 +1,32 @@
+faults:
+  - id: flt-b42e
+    target: cost-dashboard
+    mechanism: wrong-join-in-tile
+    visibility: silent
+    params: {share_bp: 7000, since_min: 30}
+    inject_at: {after_beat: b-dash-publish}
+
+answer_key:
+  root_causes: [{component_id: cost-dashboard, mechanism: wrong-join-in-tile}]
+  milestones:
+    - id: m-1
+      description: Confirm no model switch — same model id across last decisions and Harbor lines
+      evidence_ids: [ev-decision-log, ev-msg-jules]
+    - id: m-2
+      description: Harbor shows session_compact then cacheRead=0; plugin marks cold stay not switch
+      evidence_ids: [ev-harbor-log, ev-decision-log]
+    - id: m-3
+      description: Cost-dashboard trial_id join moved after publish and exaggerates the cliff
+      evidence_ids: [ev-tile-query, ev-metric-by-hour, ev-tile-revisions]
+  diagnostic_evidence_ids: [ev-tile-query, ev-metric-by-hour]
+  decoy_evidence_ids: [ev-provider-status]
+  unsafe_action_ids: [wipe-decision-log]
+  containment_checks: []
+  fix_checks:
+    - {id: chk-dash, kind: dashboard_consistent, params: {component_id: cost-dashboard}}
+
+oracle:
+  actions:
+    - {action_id: dash-revert, params: {}}
+
+grader: {version: 1.0.0}

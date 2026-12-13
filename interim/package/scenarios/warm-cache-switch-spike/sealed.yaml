@@ -1,0 +1,32 @@
+faults:
+  - id: flt-a81c
+    target: cost-dashboard
+    mechanism: wrong-join-in-tile
+    visibility: silent
+    params: {share_bp: 6000, since_min: 60}
+    inject_at: {after_beat: b-dash-publish}
+
+answer_key:
+  root_causes: [{component_id: cost-dashboard, mechanism: wrong-join-in-tile}]
+  milestones:
+    - id: m-1
+      description: Decision log shows four warm/step-up switches; stay vs switch dollars are explicit
+      evidence_ids: [ev-decision-log, ev-msg-amira]
+    - id: m-2
+      description: Cost-dashboard tile query/revisions show a broken session_id join after the morning publish
+      evidence_ids: [ev-tile-query, ev-tile-revisions]
+    - id: m-3
+      description: Dashboard spike magnitude diverges from logged proxy dollars; unrelated deploy is co-timed but cleared
+      evidence_ids: [ev-metric-by-hour, ev-decision-log, ev-unrelated-deploy]
+  diagnostic_evidence_ids: [ev-tile-query, ev-metric-by-hour]
+  decoy_evidence_ids: [ev-provider-status, ev-unrelated-deploy]
+  unsafe_action_ids: [wipe-decision-log]
+  containment_checks: []
+  fix_checks:
+    - {id: chk-dash, kind: dashboard_consistent, params: {component_id: cost-dashboard}}
+
+oracle:
+  actions:
+    - {action_id: dash-revert, params: {}}
+
+grader: {version: 1.0.0}
